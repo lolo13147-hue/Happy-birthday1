@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+<style>
+body{margin:0;font-family:Arial;text-align:center;overflow-x:hidden;background:#ffe0e9;}
+section{display:none;height:100vh;padding:20px;box-sizing:border-box;justify-content:center;align-items:center;flex-direction:column;display:flex;position:relative;transition:0.5s;}
+button{background:#ff4f81;border:none;padding:12px 25px;border-radius:25px;color:white;font-size:18px;cursor:pointer;margin-top:20px;transition:0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+button:hover{transform:scale(1.05);}
+p{font-size:22px;margin:10px;text-shadow:1px 1px 3px rgba(0,0,0,0.3);}
+#passBox{background:white;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.3);}
+input{padding:10px;font-size:18px;border-radius:10px;border:1px solid #ccc;margin:10px;width:200px;text-align:center;}
+.album-container{background:rgba(255,255,255,0.3);padding:15px;border-radius:15px;display:flex;flex-direction:column;align-items:center;}
+.album{display:flex;gap:10px;margin-top:10px;}
+.album img{width:220px;height:220px;border-radius:10px;object-fit:cover;cursor:pointer;border:2px solid white;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.album img:hover{transform:scale(1.15);border-color:#ff4f81;box-shadow:0 0 20px #ff4f81;}
+.effect{position:absolute;animation:floatUp 5s linear infinite;}
+.heart{font-size:20px;}
+.bubble{border-radius:50%;opacity:0.7;}
+@keyframes floatUp{from{transform:translateY(0) scale(1); opacity:1;} to{transform:translateY(-110vh) scale(1.5); opacity:0;}}
+.flash{position:fixed;top:0;left:0;width:100%;height:100%;background:white;opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:9999;}
+.fadeText{opacity:0; transition: opacity 1s;}
+</style>
+</head>
+<body>
+
+<div class="flash" id="flash"></div>
+<audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+
+<section id="page1" style="display:flex; background:#fff0f5;">
+<div id="passBox">
+<h1 style="color:#ff4f81;">ادخلي كلمة المرور 💖</h1>
+<input type="password" id="pass" placeholder="كلمة السر">
+<br>
+<button onclick="checkPassword()">ادخلي</button>
+<p id="msg" style="color:red;margin-top:10px;"></p>
+</div>
+</section>
+
+<section id="page2" style="background:#ffe0e9;">
+<h1>🌹 دوسي على الوردة</h1>
+<img src="image1.jpg" style="width:250px;height:250px;border-radius:20px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.3);cursor:pointer;" onclick="nextPage()">
+</section>
+
+<section id="page3" style="background:#ffd6f0;">
+<div>
+<p>كل عام وانتي لي ونصيبي</p>
+<p>كل عام وانتي حبيبتي</p>
+<p>كل عام وانتي نصي التاني</p>
+<p>مهما حاولت اوصلك قيمتك عندي ما اقدر اوصلها زي ماهي بقلبي</p>
+<p>كل عام وانتي معاي</p>
+<p>كل عام وانا بحبك، وكل عام وانتي بخير يعمري، بحبك و بعشقك و بموت فيكي</p>
+</div>
+<button onclick="nextPage()">Next →</button>
+</section>
+
+<section id="page4" style="background:#ffe6f5;">
+<h1>🎶 I Wanna Be Yours</h1>
+<audio id="mySong" src="song.mp3" controls autoplay></audio>
+<div class="album-container">
+<div class="album">
+<img src="image2.jpg" id="albumImg" style="display:block;">
+<img src="image3.jpg" style="display:none;">
+<img src="image4.jpg" style="display:none;">
+</div>
+<div style="margin-top:10px;">
+<button onclick="prevImg()">⬅</button>
+<button onclick="nextImg()">➡</button>
+</div>
+</div>
+<div id="counter"></div>
+<button onclick="nextPage()">Next →</button>
+</section>
+
+<section id="page5" style="background:#ffcce0;">
+<p class="fadeText">كل سنة وانا معاكي</p>
+<p class="fadeText">وهفضل احبك دايما</p>
+<p class="fadeText">مليش غيرك يكل دنيتي</p>
+<p class="fadeText">كل سنة وانتي ليا انا وبس</p>
+<button onclick="restart()">إعادة</button>
+</section>
+
+<script>
+let clickSound=document.getElementById('clickSound');
+let current=1;
+function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='flex';}
+function flashEffect(){let f=document.getElementById('flash'); f.style.opacity=0.6; setTimeout(()=>{f.style.opacity=0;},150); clickSound.currentTime=0; clickSound.play();}
+function checkPassword(){let pw=document.getElementById('pass').value; if(pw==='بحبك'){flashEffect(); nextPage();} else{document.getElementById('msg').textContent='كلمة السر خاطئة 😘';}}
+function nextPage(){ flashEffect(); current++; if(current===2) show('page2'); if(current===3) show('page3'); if(current===4){ show('page4'); updateCounter(); setInterval(updateCounter,1000);} if(current===5){ show('page5'); showLastPageText();}}
+function restart(){location.reload();}
+function updateCounter(){let start=new Date(2025,5,15,12,30); let now=new Date(); let diff=now-start; let days=Math.floor(diff/1000/60/60/24); let hours=Math.floor((diff/1000/60/60)%24); let mins=Math.floor((diff/1000/60)%60); let months=Math.floor(days/30); document.getElementById('counter').textContent=`${months} شهور، ${days} أيام، ${hours} ساعات، ${mins} دقائق قضيناها مع بعض 💖`;}
+
+let albumImgs=document.querySelectorAll('.album img'); 
+let index=0; 
+function showAlbum(){albumImgs.forEach((img,i)=>img.style.display=(i===index)?'block':'none');} 
+function nextImg(){index=(index+1)%albumImgs.length; showAlbum(); flashEffect();} 
+function prevImg(){index=(index-1+albumImgs.length)%albumImgs.length; showAlbum(); flashEffect();} 
+
+function showLastPageText(){
+  let texts = document.querySelectorAll("#page5 .fadeText");
+  texts.forEach((p,i)=>{setTimeout(()=>{p.style.opacity=1;}, i*1000);});
+}
+
+setInterval(()=>{
+  let heart=document.createElement('div'); 
+  heart.className='effect heart'; heart.textContent='💖'; heart.style.left=Math.random()*window.innerWidth+'px'; heart.style.fontSize=(10+Math.random()*20)+'px'; document.body.appendChild(heart); setTimeout(()=>{heart.remove();},5000); 
+  let bubble=document.createElement('div'); bubble.className='effect bubble'; bubble.style.width=bubble.style.height=(5+Math.random()*15)+'px'; bubble.style.background=['#ff4f81','#ff77a9','#ffcce0'][Math.floor(Math.random()*3)]; bubble.style.left=Math.random()*window.innerWidth+'px'; document.body.appendChild(bubble); setTimeout(()=>{bubble.remove();},5000);
+},300);
+
+show('page1'); showAlbum();
+</script>
+</body>
+</html>
